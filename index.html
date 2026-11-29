@@ -69,234 +69,79 @@
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
-  <style id="editorial-refresh">
-    :root {
-      --bosque: #173B45;
-      --salvia: #91A99A;
-      --arena: #EDE8DE;
-      --marfil: #FCFBF8;
-      --terracota: #5c0010;
-      --tinta: #35464A;
-      --turquesa: #2A7880;
-      --mostaza: #E6B957;
-      --lavanda: #B7A6D8;
-      --menta: #DCEBE3;
+  <style>
+    :root { --petroleo:#173B45; --onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23FAF9F5' d='M0 46C180 100 315 14 520 40s318 77 506 37 266-42 414-7v30H0Z'/%3E%3C/svg%3E"); }
+    body { font-family:'DM Sans',sans-serif; background:#FAF9F5; }
+    h1,h2,h3 { color:var(--petroleo); }
+    h2 { font-weight:700; letter-spacing:-.035em; }
+    h2 em { color:var(--petroleo)!important; font-style:italic!important; }
+    .brand-logo { display:block; object-fit:contain; }
+    #inicio { background:linear-gradient(155deg,#dce9eb 0%,#f2f5f2 36%,#FCFBF8 78%); }
+    .hero-cover { position:absolute; inset:0 0 auto; height:43%; overflow:hidden; opacity:.44; }
+    .hero-cover img { object-position:center 45%; }
+    .hero-cover-fade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(252,251,248,.08),rgba(252,251,248,.32) 54%,#FCFBF8 100%); }
+    #inicio:before,#sobre-mi:before,#servicios:before,#enfoque:before,#casos-exito:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.28; background-image:radial-gradient(circle,#2A7880 1.3px,transparent 1.8px); background-size:28px 28px; mask-image:linear-gradient(90deg,transparent 0%,#000 10%,transparent 34%,transparent 67%,#000 94%); }
+    #inicio:after,#sobre-mi:after,#servicios:after,#enfoque:after,#casos-exito:after { content:""; position:absolute; z-index:1; left:0; right:0; bottom:0; height:52px; background-image:var(--onda); background-size:100% 100%; pointer-events:none; }
+    #sobre-mi,#servicios,#enfoque,#casos-exito { position:relative; overflow:hidden; }
+    #sobre-mi > *,#servicios > *,#enfoque > *,#casos-exito > * { position:relative; z-index:2; }
+    #servicios { background:linear-gradient(145deg,#eadbdd 0%,#f6eff0 35%,#FCFBF8 79%); }
+    #enfoque { background:#fff; }
+    #casos-exito { background:linear-gradient(145deg,#dce9eb 0%,#f0f5f4 39%,#FCFBF8 84%); }
+    #sobre-mi h2,#servicios h2,#enfoque h2,#casos-exito h2 { font-size:clamp(2.55rem,4.3vw,3.8rem); line-height:1.08; font-weight:700; }
+    .service-card { border-radius:2rem; box-shadow:0 12px 35px rgba(23,59,69,.06); }
+    #casos-exito article { position:relative; overflow:hidden; border:1px solid rgba(23,59,69,.09); border-radius:2rem; background:rgba(255,255,255,.82); box-shadow:0 12px 35px rgba(23,59,69,.07); }
+    #casos-exito article:after { content:""; position:absolute; height:5px; bottom:0; left:0; right:0; background:linear-gradient(90deg,#91A99A,#2A7880,#5c0010,#E6B957,#B7A6D8); }
+    .orbit-stamp { position:absolute; right:5%; top:50%; z-index:2; width:130px; height:130px; display:flex; align-items:center; justify-content:center; padding:22px; border:1px solid rgba(23,59,69,.22); border-radius:50%; color:#173B45; background:rgba(252,251,248,.72); font-size:9px; font-weight:700; letter-spacing:.14em; text-align:center; text-transform:uppercase; transform:rotate(9deg); }
+    .orbit-stamp:before,.orbit-stamp:after { content:""; position:absolute; width:7px; height:7px; background:#5c0010; border-radius:50%; }
+    .orbit-stamp:before { top:10px; left:34px; }.orbit-stamp:after { bottom:16px; right:24px; background:#E6B957; }
+    .soft-glow { background:radial-gradient(ellipse at 9% 18%,rgba(42,120,128,.13),transparent 34%),radial-gradient(ellipse at 91% 76%,rgba(240,120,91,.11),transparent 32%),radial-gradient(ellipse at 52% 48%,rgba(230,185,87,.08),transparent 38%),#FCFBF8; }
+    @media(max-width:767px) { .orbit-stamp { width:92px;height:92px;padding:14px;font-size:7px;right:4%;top:23%; } .hero-cover{height:32%;} }
+  </style>
+  <style>
+    /* Ajuste de contraste para las dos secciones finales */
+    #herramientas { background:linear-gradient(145deg,#dcebf0 0%,#eaf3f5 58%,#f7fafb 100%); color:#173B45; }
+    #herramientas h2,#contacto h2 { color:#173B45!important; font-weight:700!important; }
+    #herramientas h2 em,#contacto h2 em { color:#173B45!important; }
+    #herramientas .text-white { color:#173B45!important; }
+    #herramientas .text-white\/70 { color:rgba(23,59,69,.76)!important; }
+    #herramientas .text-salvia { color:#2A7880!important; }
+    #herramientas .border-white\/15 { border-color:rgba(23,59,69,.18)!important; }
+    #herramientas .bg-white\/5 { background-color:rgba(255,255,255,.58)!important; }
+    #contacto { background:linear-gradient(155deg,#e4f0f3 0%,#eff6f7 58%,#FCFBF8 100%); }
+  </style>
+  <style>
+    /* Jerarquía tipográfica uniforme para títulos de sección */
+    main section h2 { font-family:'DM Serif Display',serif!important; font-size:clamp(2.35rem,4vw,3.4rem)!important; line-height:1.1!important; font-weight:700!important; letter-spacing:-.035em!important; color:#173B45!important; }
+    main section h2 em { color:#173B45!important; font-style:italic!important; font-weight:700!important; }
+  </style>
+  <style>
+    #herramientas .section-kicker { color:#173B45!important; }
+    #herramientas h2 { color:#5c0010!important; }
+    #herramientas h2 em { color:#5c0010!important; }
+  </style>
+  <style>
+    #herramientas .section-kicker { color:#5c0010!important; }
+    #herramientas h2,#herramientas h2 em { color:#173B45!important; }
+  </style>
+  <style>
+    /* Motivo de curvas y nodos inspirado en la portada de LinkedIn */
+    main > section { position:relative; }
+    #inicio:before,#sobre-mi:before,#servicios:before,#enfoque:before,#casos-exito:before,#herramientas:before,#contacto:before {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.72;
+      background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQwIDgwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuMjYiPgo8cGF0aCBzdHJva2U9IiMyQTc4ODAiIGQ9Ik0wIDEyNCBDMTgwIDE4IDMwMCAxODYgNDcwIDEwNSBTNzYwIDI4IDkzMCAxMTYgMTI0MCAxNTggMTQ0MCA1NiIvPgo8cGF0aCBzdHJva2U9IiM1YzAwMTAiIGQ9Ik0wIDczIEMyMjAgMTU0IDMyMCA4IDU0MCA4MiBTODMwIDE2MCAxMDEwIDY4IDEyODAgMzIgMTQ0MCAxMzgiLz4KPHBhdGggc3Ryb2tlPSIjRTZCOTU3IiBkPSJNMCA2OTYgQzIwMCA1OTUgMzUwIDc2MCA1NDAgNjg3IFM4NDAgNTk2IDEwMTAgNzAwIDEyODAgNzU2IDE0NDAgNjUzIi8+CjxwYXRoIHN0cm9rZT0iI0I3QTZEOCIgZD0iTTAgNzQ0IEMxODAgNjYwIDMyMCA3ODggNTIwIDcyMCBTODQwIDYzNCAxMDIwIDc0NCAxMjYwIDc4MiAxNDQwIDcwMiIvPgo8L2c+CjxnPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjkyIiByPSI3IiBmaWxsPSIjNWMwMDEwIi8+PGNpcmNsZSBjeD0iMjU1IiBjeT0iNzIiIHI9IjQiIGZpbGw9IiM5MUE5OUEiLz48Y2lyY2xlIGN4PSI0NjgiIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiMyQTc4ODAiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSI1NSIgcj0iOCIgZmlsbD0iIzE3M0I0NSIvPjxjaXJjbGUgY3g9Ijk4MiIgY3k9IjEwMyIgcj0iNSIgZmlsbD0iI0U2Qjk1NyIvPjxjaXJjbGUgY3g9IjEyMTgiIGN5PSI4MiIgcj0iNyIgZmlsbD0iI0I3QTZEOCIvPjxjaXJjbGUgY3g9IjEzNzAiIGN5PSIxMTAiIHI9IjQiIGZpbGw9IiM1YzAwMTAiLz4KPGNpcmNsZSBjeD0iMTEwIiBjeT0iNzA1IiByPSI1IiBmaWxsPSIjRTZCOTU3Ii8+PGNpcmNsZSBjeD0iMzUwIiBjeT0iNzQyIiByPSI4IiBmaWxsPSIjMkE3ODgwIi8+PGNpcmNsZSBjeD0iNjAwIiBjeT0iNjkwIiByPSI0IiBmaWxsPSIjNWMwMDEwIi8+PGNpcmNsZSBjeD0iODUwIiBjeT0iNzQ4IiByPSI2IiBmaWxsPSIjOTFBOTlBIi8+PGNpcmNsZSBjeD0iMTA5NSIgY3k9IjcwNSIgcj0iOCIgZmlsbD0iIzE3M0I0NSIvPjxjaXJjbGUgY3g9IjEzMjAiIGN5PSI3NDUiIHI9IjUiIGZpbGw9IiNCN0E2RDgiLz4KPC9nPjwvc3ZnPg=='); background-position:center; background-size:100% 100%; background-repeat:no-repeat; mask-image:none;
     }
-    body { background: var(--marfil); }
-    ::selection { background: var(--menta); color: var(--bosque); }
-
-    /* Cabecera limpia y editorial */
-    body > header { padding: 0 !important; }
-    body > header > div {
-      width: 100%;
-      max-width: none !important;
-      margin: 0;
-      border: 0 !important;
-      border-bottom: 1px solid rgba(23,59,69,.14) !important;
-      border-radius: 0 !important;
-      background: rgba(252,251,248,.96) !important;
-      box-shadow: none !important;
-      backdrop-filter: blur(16px);
+    #sobre-mi > *,#servicios > *,#enfoque > *,#casos-exito > *,#herramientas > *,#contacto > * { position:relative; z-index:2; }
+    @media(max-width:767px) {
+      #inicio:before,#sobre-mi:before,#servicios:before,#enfoque:before,#casos-exito:before,#herramientas:before,#contacto:before { opacity:.5; }
     }
-    body > header > div > div:first-child {
-      max-width: 1440px;
-      height: 86px !important;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 5vw, 76px) !important;
-    }
-    body > header img { max-width: 230px !important; height: 48px !important; }
-    body > header nav[aria-label="Navegación principal"] { gap: clamp(14px,2vw,30px) !important; }
-    body > header nav[aria-label="Navegación principal"] a {
-      font-size: 10px !important;
-      letter-spacing: .13em !important;
-      text-underline-offset: 5px;
-      text-decoration-thickness: 1px;
-    }
-    body > header a[href="#contacto"].rounded-full {
-      border-radius: 2px !important;
-      background: var(--terracota) !important;
-      padding: 13px 18px !important;
-    }
-    #mobile-menu { background: var(--marfil); }
-
-    /* Apertura tipográfica de gran escala */
-    #inicio {
-      padding-top: clamp(96px, 10vw, 132px) !important;
-      padding-bottom: clamp(64px, 9vw, 124px) !important;
-      background:
-        radial-gradient(ellipse at 88% 15%, rgba(183,166,216,.19), transparent 24%),
-        radial-gradient(ellipse at 4% 88%, rgba(145,169,154,.19), transparent 28%),
-        var(--marfil) !important;
-    }
-    #inicio > .max-w-7xl { max-width: 1440px; gap: clamp(32px,6vw,96px) !important; }
-    #inicio h1 {
-      max-width: 860px;
-      font-size: clamp(3.35rem, 6.7vw, 6.6rem) !important;
-      line-height: .96 !important;
-      letter-spacing: -.055em !important;
-    }
-    #inicio .section-kicker { font-size: 11px !important; letter-spacing: .2em !important; }
-    #inicio .hero-intro { max-width: 610px; font-size: clamp(16px,1.35vw,19px) !important; }
-    #inicio .hero-portrait > div { max-width: 470px; }
-    #inicio .color-orbit { opacity: .72; }
-    #inicio img[src="Corporativa_2.jpg"] {
-      height: clamp(390px, 48vw, 600px) !important;
-      border-radius: 2px !important;
-      filter: saturate(.9);
-    }
-    #inicio .portrait-frame {
-      border-radius: 2px !important;
-      box-shadow: 14px 14px 0 rgba(145,169,154,.24) !important;
-    }
-    #inicio a.inline-flex.rounded-full { border-radius: 2px !important; }
-    #inicio .mt-12.pt-7 { border-top-color: rgba(23,59,69,.22) !important; }
-
-    /* La portada abstracta forma parte de la apertura de Inicio */
-    #brand-banner {
-      position: relative;
-      z-index: 10;
-      max-width: 1440px;
-      margin: 0 auto clamp(24px,3vw,40px);
-      padding: 0 clamp(20px,5vw,76px);
-      overflow: visible;
-      background: transparent !important;
-    }
-    #brand-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-    }
-
-    /* Ritmo editorial y bloques de servicio */
-    #sobre-mi, #servicios, #casos-exito {
-      padding-top: clamp(76px, 10vw, 144px) !important;
-      padding-bottom: clamp(76px, 10vw, 144px) !important;
-      background: var(--marfil) !important;
-    }
-    #sobre-mi > div, #servicios > div, #casos-exito > div {
-      max-width: 1320px !important;
-    }
-    #sobre-mi h2, #servicios h2, #enfoque h2, #casos-exito h2, #contacto h2 {
-      letter-spacing: -.045em;
-      line-height: .98 !important;
-    }
-    #sobre-mi h2, #servicios h2, #enfoque h2, #casos-exito h2 {
-      font-size: clamp(2.65rem,4.6vw,4.7rem) !important;
-    }
-    #sobre-mi .about-heading { position: sticky; top: 124px; }
-    #sobre-mi .about-copy { font-size: 15px !important; }
-    #servicios .max-w-3xl { text-align: left !important; margin-left: 0 !important; margin-bottom: 56px !important; }
-    #servicios .services-grid { gap: 22px !important; }
-    #servicios .service-card {
-      min-height: 100%;
-      padding: 25px 24px 30px !important;
-      border: 0 !important;
-      border-top: 3px solid var(--salvia) !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      transition: background .25s ease, transform .25s ease;
-    }
-    #servicios .service-card:nth-child(2) { border-top-color: var(--terracota) !important; }
-    #servicios .service-card:nth-child(3) { border-top-color: var(--mostaza) !important; }
-    #servicios .service-card:nth-child(4) { border-top-color: var(--lavanda) !important; }
-    #servicios .service-card:hover { transform: translateY(-4px); background: rgba(220,235,227,.38) !important; }
-    #servicios .service-card h3 { font-size: 26px !important; letter-spacing: -.025em; }
-    #servicios .service-card ul { font-size: 12px !important; line-height: 1.6; }
-
-    /* Enfoque como recorrido de cuatro pasos */
-    #enfoque {
-      padding-top: clamp(76px, 9vw, 124px) !important;
-      padding-bottom: clamp(76px, 9vw, 124px) !important;
-      background: linear-gradient(135deg, var(--menta), var(--arena) 72%, #F5E7E1) !important;
-    }
-    #enfoque .max-w-7xl { max-width: 1320px !important; }
-    #enfoque .max-w-7xl > div:last-child { position: relative; padding-top: 0; }
-    #enfoque .max-w-7xl > div:last-child > div {
-      min-height: 100%;
-      padding: 26px 24px 28px !important;
-      border: 0 !important;
-      border-top: 4px solid var(--salvia) !important;
-      border-radius: 3px !important;
-      background: rgba(145,169,154,.25) !important;
-      box-shadow: 0 12px 28px rgba(23,59,69,.07);
-    }
-    #enfoque .max-w-7xl > div:last-child > div:nth-child(2) { background: rgba(183,166,216,.28) !important; border-top-color: var(--lavanda) !important; }
-    #enfoque .max-w-7xl > div:last-child > div:nth-child(3) { background: rgba(230,185,87,.24) !important; border-top-color: var(--mostaza) !important; }
-    #enfoque .max-w-7xl > div:last-child > div:nth-child(4) { background: rgba(42,120,128,.16) !important; border-top-color: var(--turquesa) !important; }
-    #enfoque .max-w-7xl > div:last-child > div:nth-child(5) { background: rgba(92,0,16,.10) !important; border-top-color: var(--terracota) !important; }
-    #enfoque .max-w-7xl > div:last-child span { color: var(--bosque) !important; }
-
-    /* Casos de éxito en tarjetas borgoña con títulos cromáticos */
-    #casos-exito .max-w-3xl { text-align: left !important; margin-left: 0 !important; margin-bottom: 54px !important; }
-    #casos-exito .case-grid { gap: 24px !important; counter-reset: case; }
-    #casos-exito .case-grid > article {
-      padding: 26px 26px 24px !important;
-      border: 0 !important;
-      border-bottom: 4px solid var(--salvia) !important;
-      border-radius: 3px !important;
-      background: rgba(92,0,16,.30) !important;
-      box-shadow: 0 14px 32px rgba(23,59,69,.10) !important;
-      overflow: visible;
-    }
-    #casos-exito .case-grid > article:nth-child(2) { border-bottom-color: var(--turquesa) !important; }
-    #casos-exito .case-grid > article:nth-child(3) { border-bottom-color: var(--mostaza) !important; }
-    #casos-exito .case-grid > article:nth-child(4) { border-bottom-color: var(--lavanda) !important; }
-    #casos-exito .case-grid > article:nth-child(5) { border-bottom-color: var(--terracota) !important; }
-    #casos-exito .case-grid > article > div:first-child { margin-bottom: 16px !important; }
-    #casos-exito .case-grid > article > p { font-size: 14px !important; color: var(--marfil) !important; }
-    #casos-exito .case-grid > article > div:last-child { padding-top: 20px !important; }
-    #casos-exito .case-grid > article:nth-child(1) > div:first-child > span:last-child { color: var(--salvia) !important; }
-    #casos-exito .case-grid > article:nth-child(2) > div:first-child > span:last-child { color: #79C9C8 !important; }
-    #casos-exito .case-grid > article:nth-child(3) > div:first-child > span:last-child { color: #F0C65E !important; }
-    #casos-exito .case-grid > article:nth-child(4) > div:first-child > span:last-child { color: #C8B7E8 !important; }
-    #casos-exito .case-grid > article:nth-child(5) > div:first-child > span:last-child { color: #E4A29C !important; }
-    #casos-exito .case-grid > article > div:last-child { color: var(--marfil) !important; }
-
-    /* Mantener herramientas y contacto dentro del mismo sistema cromático */
-    #herramientas { background: var(--bosque) !important; }
-    #contacto {
-      padding-top: clamp(84px, 10vw, 142px) !important;
-      padding-bottom: clamp(84px, 10vw, 142px) !important;
-      background: linear-gradient(rgba(92,0,16,.10),rgba(92,0,16,.10)),var(--marfil) !important;
-    }
-    #contacto h2 { color: var(--bosque) !important; font-size: clamp(2.8rem,5vw,5.1rem) !important; }
-    #contacto .section-kicker { color: var(--terracota) !important; }
-    #contacto > div > div:first-child > p:last-child { color: var(--tinta) !important; }
-    #contacto form { border-radius: 3px !important; box-shadow: none !important; }
-    #contacto a.rounded-full, #contacto button.rounded-full { border-radius: 2px !important; }
-    body > footer { border-top: 0 !important; padding: 28px 0 !important; }
-    body > footer > div { max-width: 1320px !important; }
-    main > section, body > footer { position: relative; isolation: isolate; }
-    .palette-dot {
-      position: absolute;
-      z-index: -1;
-      display: block;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      opacity: .66;
-    }
-
-    @media (max-width: 1023px) {
-      #sobre-mi .about-heading { position: static; }
-      #servicios .max-w-3xl, #casos-exito .max-w-3xl { margin-right: 0 !important; }
-    }
-    @media (max-width: 640px) {
-      body > header > div > div:first-child { height: 72px !important; padding: 0 18px !important; }
-      body > header img { height: 40px !important; max-width: 190px !important; }
-      #inicio { padding-top: 88px !important; }
-      #inicio h1 { font-size: clamp(3rem,13vw,4.3rem) !important; }
-      #inicio .mt-12.pt-7 { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px !important; }
-      #brand-banner img { min-height: 0; object-fit: contain; object-position: center; }
-      #casos-exito .case-grid > article::before { height: 160px; font-size: 21px; }
-      #contacto form { padding: 22px !important; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  </style>
+  <style>
+    /* Ajuste de ritmo vertical y elementos decorativos más discretos */
+    #herramientas { padding-top:3rem!important; padding-bottom:3rem!important; }
+    #herramientas .max-w-2xl.mb-10 { margin-bottom:1.5rem!important; }
+    #inicio:before,#sobre-mi:before,#servicios:before,#enfoque:before,#casos-exito:before,#herramientas:before,#contacto:before { opacity:.24!important; }
+    @media(max-width:767px) {
+      #inicio:before,#sobre-mi:before,#servicios:before,#enfoque:before,#casos-exito:before,#herramientas:before,#contacto:before { opacity:.18!important; }
     }
   </style>
 </head>
@@ -306,8 +151,8 @@
   <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
     <div class="max-w-7xl mx-auto rounded-2xl border border-arena/90 bg-marfil/95 backdrop-blur-lg shadow-sm">
       <div class="h-[76px] px-5 sm:px-7 flex items-center justify-between">
-        <a href="#inicio" class="flex items-center" aria-label="MP StratOps, inicio">
-          <img src="mp-stratops-logo.png" alt="MP StratOps | Estrategia, Proyectos e Innovación" class="h-10 sm:h-12 w-auto max-w-[215px] object-contain">
+        <a href="#inicio" class="flex items-center gap-3" aria-label="MP StratOps, inicio">
+          <img src="mp-stratops-logo.png" alt="MP StratOps · Estrategia, proyectos e innovación" class="brand-logo w-[150px] sm:w-[190px] h-auto" width="190" height="58">
         </a>
 
         <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-widest font-semibold text-tinta" aria-label="Navegación principal">
@@ -349,16 +194,15 @@
   <main>
     <!-- Portada -->
     <section id="inicio" class="soft-glow relative overflow-hidden pt-36 sm:pt-44 pb-20 sm:pb-28">
-      <div id="brand-banner" aria-label="Portada abstracta de MP StratOps: puntos, líneas y colores de marca">
-        <img src="mp-stratops-linkedin.png" alt="Composición abstracta de puntos conectados, líneas y colores de MP StratOps" loading="eager" decoding="async">
-      </div>
+      <div class="hero-cover" aria-hidden="true"><img src="mp-stratops-linkedin.png" alt="" class="h-full w-full object-cover object-center"><div class="hero-cover-fade"></div></div>
+      <span class="orbit-stamp" aria-hidden="true">Estrategia · Proyectos · Innovación</span>
       <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center relative z-10">
         <div class="lg:col-span-7 text-center lg:text-left">
           <p class="section-kicker text-[10px] sm:text-xs uppercase font-bold text-terracota mb-6">Gestión de proyectos y programas con propósito</p>
           <h1 class="font-serif text-[2.65rem] sm:text-6xl xl:text-7xl leading-[1.08] tracking-tight text-bosque">
             Transformamos conocimiento en <em class="text-terracota not-italic">posibilidades de desarrollo.</em>
           </h1>
-          <p class="hero-intro mt-7 max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed text-tinta">
+          <p class="mt-7 max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed text-tinta">
             Acompaño a tu organización a convertir conocimiento, capacidades e ideas en proyectos y programas estratégicos que impulsen la innovación y generen resultados sostenibles.
           </p>
           <p class="mt-4 text-sm text-tinta/80 max-w-xl mx-auto lg:mx-0">
@@ -379,11 +223,11 @@
           </div>
         </div>
 
-        <div class="hero-portrait lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-[420px]">
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[370px]">
             <div class="absolute -inset-4 rounded-[2.5rem] color-orbit rotate-3"></div>
-            <div class="portrait-frame relative overflow-hidden rounded-[2rem] bg-arena shadow-xl">
-              <img src="Corporativa_2.jpg" alt="Miyi Paola Sotelo Prieto, consultora en gestión estratégica" class="w-full h-[430px] sm:h-[510px] object-cover object-top">
+            <div class="relative overflow-hidden rounded-[2.25rem] bg-arena shadow-xl">
+              <img src="Corporativa_2.jpg" alt="Miyi Paola Sotelo Prieto, consultora en gestión estratégica" class="w-full h-[390px] sm:h-[450px] object-cover object-top">
               <div class="absolute inset-x-0 bottom-0 p-7 bg-gradient-to-t from-bosque/95 via-bosque/60 to-transparent text-white">
                 <p class="text-[10px] uppercase tracking-[.2em] text-salvia font-bold">Estrategia con propósito</p>
                 <p class="font-serif text-2xl mt-2">Miyi Paola Sotelo Prieto</p>
@@ -403,12 +247,12 @@
     <!-- Sobre mí -->
     <section id="sobre-mi" class="py-20 sm:py-28 soft-glow relative overflow-hidden">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-12 gap-10 lg:gap-16 items-start">
-        <div class="about-heading md:col-span-4">
+        <div class="md:col-span-4">
           <p class="section-kicker text-[10px] uppercase font-bold text-terracota mb-4">La mirada detrás de MP StratOps</p>
           <h2 class="font-serif text-4xl sm:text-5xl leading-tight">Estrategia con una <em class="text-terracota not-italic">mirada integral.</em></h2>
           <div class="w-20 h-1 accent-line mt-7 rounded-full"></div>
         </div>
-        <div class="about-copy md:col-span-8 text-tinta leading-relaxed space-y-5 text-[15px]">
+        <div class="md:col-span-8 text-tinta leading-relaxed space-y-5 text-[15px]">
           <p class="text-xl sm:text-2xl font-serif text-bosque leading-snug">
             Creo en la posibilidad de generar transformación a partir de la gestión, el conocimiento y la interdisciplinariedad.
           </p>
@@ -435,7 +279,7 @@
           <p class="mt-5 text-tinta leading-relaxed">Diseño soluciones a la medida de cada organización, integrando estrategia, estructura, conocimiento y gestión de procesos y proyectos para llevar tus ideas a la acción.</p>
         </div>
 
-        <div class="service-grid grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
           <article class="service-card bg-white rounded-3xl p-7 border border-arena border-t-4 border-t-salvia flex flex-col">
             <span class="text-terracota text-2xl"><i class="fa-solid fa-diagram-project"></i></span>
             <p class="mt-6 text-[10px] uppercase tracking-widest text-terracota font-bold">01 · Dirección y gestión</p>
@@ -534,7 +378,7 @@
           <p class="mt-5 text-tinta leading-relaxed">Algunos procesos en los que la gestión estratégica ha contribuido a fortalecer capacidades, estructurar iniciativas y abrir nuevas posibilidades de desarrollo.</p>
         </div>
 
-        <div class="case-grid grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
           <article class="bg-white rounded-3xl p-7 sm:p-8 border border-arena border-t-4 border-t-salvia shadow-lg shadow-bosque/5 flex flex-col">
             <div class="flex items-center justify-between mb-6">
               <span class="w-11 h-11 rounded-2xl bg-menta text-bosque flex items-center justify-center text-xl"><i class="fa-solid fa-chart-line"></i></span>
@@ -655,29 +499,6 @@
   </footer>
 
   <script>
-    // Puntos decorativos en tonos de la paleta, distribuidos al azar por sección.
-    const paletteDotColors = ['#91A99A', '#2A7880', '#5c0010', '#E6B957', '#B7A6D8', '#DCEBE3'];
-    const lightPaletteDotColors = ['#91A99A', '#E6B957', '#B7A6D8', '#DCEBE3'];
-    document.querySelectorAll('main > section, body > footer').forEach((section) => {
-      const colors = section.id === 'herramientas' ? lightPaletteDotColors : paletteDotColors;
-      const count = 8;
-      for (let i = 0; i < count; i += 1) {
-        const dot = document.createElement('span');
-        const size = (5 + Math.random() * 5) * 1.2;
-        const narrowScreen = window.innerWidth <= 640;
-        const gutter = narrowScreen ? 0.4 + Math.random() * 1.1 : 1.2 + Math.random() * 1.5;
-        const leftSide = Math.random() < 0.5;
-        dot.className = 'palette-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        dot.style.left = (leftSide ? gutter : 100 - gutter) + '%';
-        dot.style.top = (8 + Math.random() * 84) + '%';
-        dot.style.width = size + 'px';
-        dot.style.height = size + 'px';
-        dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        section.appendChild(dot);
-      }
-    });
-
     const menuButton = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const menuIcon = document.getElementById('menu-icon');
