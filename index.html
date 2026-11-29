@@ -151,20 +151,23 @@
     #inicio a.inline-flex.rounded-full { border-radius: 2px !important; }
     #inicio .mt-12.pt-7 { border-top-color: rgba(23,59,69,.22) !important; }
 
-    /* La portada de LinkedIn se convierte en una pausa visual de ancho completo */
+    /* La portada de LinkedIn queda integrada al cierre de la primera sección */
     #brand-banner {
-      padding: 0 !important;
-      overflow: hidden;
-      background: var(--bosque) !important;
+      position: relative;
+      z-index: 10;
+      max-width: 1440px;
+      margin: clamp(42px,6vw,82px) auto 0;
+      padding: 0 clamp(20px,5vw,76px);
+      overflow: visible;
+      background: transparent !important;
     }
-    #brand-banner > div { max-width: none !important; padding: 0 !important; }
     #brand-banner img {
       display: block;
       width: 100%;
       height: auto;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
+      border: 1px solid rgba(23,59,69,.12) !important;
+      border-radius: 2px !important;
+      box-shadow: 0 16px 42px rgba(23,59,69,.12) !important;
     }
 
     /* Ritmo editorial y bloques de servicio */
@@ -423,15 +426,11 @@
           </div>
         </div>
       </div>
+      <div id="brand-banner" aria-label="Imagen visual de MP StratOps">
+        <img src="mp-stratops-linkedin.png" alt="MP StratOps: estrategia, proyectos, innovación y conexiones con propósito" loading="lazy" decoding="async">
+      </div>
       <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full border border-salvia/30"></div>
       <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full border border-salvia/30"></div>
-    </section>
-
-    <!-- Imagen de marca -->
-    <section id="brand-banner" class="bg-marfil py-8 sm:py-12" aria-label="Imagen de marca MP StratOps">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <img src="mp-stratops-linkedin.png" alt="MP StratOps: estrategia, proyectos, innovación y conexiones con propósito" class="block w-full h-auto rounded-2xl sm:rounded-3xl border border-arena shadow-lg shadow-bosque/10" loading="lazy" decoding="async">
-      </div>
     </section>
 
     <!-- Sobre mí -->
@@ -694,13 +693,16 @@
     const lightPaletteDotColors = ['#91A99A', '#E6B957', '#B7A6D8', '#DCEBE3'];
     document.querySelectorAll('main > section, body > footer').forEach((section) => {
       const colors = section.id === 'herramientas' ? lightPaletteDotColors : paletteDotColors;
-      const count = section.id === 'brand-banner' ? 4 : 8;
+      const count = 8;
       for (let i = 0; i < count; i += 1) {
         const dot = document.createElement('span');
-        const size = 5 + Math.random() * 5;
+        const size = (5 + Math.random() * 5) * 1.5;
+        const narrowScreen = window.innerWidth <= 640;
+        const gutter = narrowScreen ? 0.4 + Math.random() * 1.1 : 1.2 + Math.random() * 1.5;
+        const leftSide = Math.random() < 0.5;
         dot.className = 'palette-dot';
         dot.setAttribute('aria-hidden', 'true');
-        dot.style.left = (5 + Math.random() * 90) + '%';
+        dot.style.left = (leftSide ? gutter : 100 - gutter) + '%';
         dot.style.top = (8 + Math.random() * 84) + '%';
         dot.style.width = size + 'px';
         dot.style.height = size + 'px';
