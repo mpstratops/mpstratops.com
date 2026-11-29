@@ -291,17 +291,25 @@
     #contacto {
       padding-top: clamp(84px, 10vw, 142px) !important;
       padding-bottom: clamp(84px, 10vw, 142px) !important;
-      background:
-        radial-gradient(circle at 92% 12%, rgba(42,120,128,.3), transparent 25%),
-        linear-gradient(135deg,var(--bosque),#244C55) !important;
+      background: linear-gradient(rgba(92,0,16,.10),rgba(92,0,16,.10)),var(--marfil) !important;
     }
-    #contacto h2 { color: var(--marfil) !important; font-size: clamp(2.8rem,5vw,5.1rem) !important; }
-    #contacto .section-kicker { color: var(--salvia) !important; }
-    #contacto > div > div:first-child > p:last-child { color: rgba(252,251,248,.78) !important; }
+    #contacto h2 { color: var(--bosque) !important; font-size: clamp(2.8rem,5vw,5.1rem) !important; }
+    #contacto .section-kicker { color: var(--terracota) !important; }
+    #contacto > div > div:first-child > p:last-child { color: var(--tinta) !important; }
     #contacto form { border-radius: 3px !important; box-shadow: none !important; }
     #contacto a.rounded-full, #contacto button.rounded-full { border-radius: 2px !important; }
     body > footer { border-top: 0 !important; padding: 28px 0 !important; }
     body > footer > div { max-width: 1320px !important; }
+    main > section, body > footer { position: relative; isolation: isolate; }
+    .palette-dot {
+      position: absolute;
+      z-index: -1;
+      display: block;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: .66;
+    }
 
     @media (max-width: 1023px) {
       #sobre-mi .about-heading { position: static; }
@@ -681,6 +689,26 @@
   </footer>
 
   <script>
+    // Puntos decorativos en tonos de la paleta, distribuidos al azar por sección.
+    const paletteDotColors = ['#91A99A', '#2A7880', '#5c0010', '#E6B957', '#B7A6D8', '#DCEBE3'];
+    const lightPaletteDotColors = ['#91A99A', '#E6B957', '#B7A6D8', '#DCEBE3'];
+    document.querySelectorAll('main > section, body > footer').forEach((section) => {
+      const colors = section.id === 'herramientas' ? lightPaletteDotColors : paletteDotColors;
+      const count = section.id === 'brand-banner' ? 4 : 8;
+      for (let i = 0; i < count; i += 1) {
+        const dot = document.createElement('span');
+        const size = 5 + Math.random() * 5;
+        dot.className = 'palette-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.left = (5 + Math.random() * 90) + '%';
+        dot.style.top = (8 + Math.random() * 84) + '%';
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        section.appendChild(dot);
+      }
+    });
+
     const menuButton = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const menuIcon = document.getElementById('menu-icon');
