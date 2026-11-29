@@ -151,12 +151,12 @@
     #inicio a.inline-flex.rounded-full { border-radius: 2px !important; }
     #inicio .mt-12.pt-7 { border-top-color: rgba(23,59,69,.22) !important; }
 
-    /* La portada abstracta abre la sección Inicio */
+    /* La portada abstracta forma parte de la apertura de Inicio */
     #brand-banner {
       position: relative;
       z-index: 10;
       max-width: 1440px;
-      margin: 0 auto clamp(34px,4vw,58px);
+      margin: 0 auto clamp(24px,3vw,40px);
       padding: 0 clamp(20px,5vw,76px);
       overflow: visible;
       background: transparent !important;
@@ -165,9 +165,9 @@
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid rgba(23,59,69,.12) !important;
-      border-radius: 2px !important;
-      box-shadow: 0 16px 42px rgba(23,59,69,.12) !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
     }
 
     /* Ritmo editorial y bloques de servicio */
@@ -214,80 +214,47 @@
       background: linear-gradient(135deg, var(--menta), var(--arena) 72%, #F5E7E1) !important;
     }
     #enfoque .max-w-7xl { max-width: 1320px !important; }
-    #enfoque .max-w-7xl > div:last-child { position: relative; padding-top: 22px; }
-    #enfoque .max-w-7xl > div:last-child::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg,var(--salvia),var(--turquesa),var(--terracota),var(--mostaza));
-    }
-    #enfoque .max-w-7xl > div:last-child > div { border-top: 0 !important; padding-top: 12px !important; }
-    #enfoque .max-w-7xl > div:last-child span { color: var(--terracota) !important; }
-
-    /* Casos presentados como pequeñas portadas de proyecto */
-    #casos-exito .max-w-3xl { text-align: left !important; margin-left: 0 !important; margin-bottom: 54px !important; }
-    #casos-exito .case-grid { gap: 42px 26px !important; counter-reset: case; }
-    #casos-exito .case-grid > article {
-      padding: 0 !important;
+    #enfoque .max-w-7xl > div:last-child { position: relative; padding-top: 0; }
+    #enfoque .max-w-7xl > div:last-child > div {
+      min-height: 100%;
+      padding: 26px 24px 28px !important;
       border: 0 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
+      border-top: 4px solid var(--salvia) !important;
+      border-radius: 3px !important;
+      background: rgba(145,169,154,.25) !important;
+      box-shadow: 0 12px 28px rgba(23,59,69,.07);
+    }
+    #enfoque .max-w-7xl > div:last-child > div:nth-child(2) { background: rgba(183,166,216,.28) !important; border-top-color: var(--lavanda) !important; }
+    #enfoque .max-w-7xl > div:last-child > div:nth-child(3) { background: rgba(230,185,87,.24) !important; border-top-color: var(--mostaza) !important; }
+    #enfoque .max-w-7xl > div:last-child > div:nth-child(4) { background: rgba(42,120,128,.16) !important; border-top-color: var(--turquesa) !important; }
+    #enfoque .max-w-7xl > div:last-child > div:nth-child(5) { background: rgba(92,0,16,.10) !important; border-top-color: var(--terracota) !important; }
+    #enfoque .max-w-7xl > div:last-child span { color: var(--bosque) !important; }
+
+    /* Casos de éxito en tarjetas borgoña con títulos cromáticos */
+    #casos-exito .max-w-3xl { text-align: left !important; margin-left: 0 !important; margin-bottom: 54px !important; }
+    #casos-exito .case-grid { gap: 24px !important; counter-reset: case; }
+    #casos-exito .case-grid > article {
+      padding: 26px 26px 24px !important;
+      border: 0 !important;
+      border-bottom: 4px solid var(--salvia) !important;
+      border-radius: 3px !important;
+      background: rgba(92,0,16,.30) !important;
+      box-shadow: 0 14px 32px rgba(23,59,69,.10) !important;
       overflow: visible;
     }
-    #casos-exito .case-grid > article::before {
-      counter-increment: case;
-      content: "0" counter(case) "   /   PROYECTO";
-      display: flex;
-      align-items: flex-end;
-      box-sizing: border-box;
-      height: 188px;
-      margin-bottom: 20px;
-      padding: 20px;
-      color: var(--marfil);
-      font: 26px/1 "DM Serif Display", Georgia, serif;
-      letter-spacing: -.02em;
-      background:
-        radial-gradient(circle at 76% 30%, rgba(220,235,227,.9) 0 8px, transparent 9px),
-        radial-gradient(circle at 62% 58%, rgba(230,185,87,.95) 0 13px, transparent 14px),
-        radial-gradient(circle at 88% 68%, rgba(183,166,216,.9) 0 6px, transparent 7px),
-        linear-gradient(135deg,var(--bosque),var(--turquesa));
-    }
-    #casos-exito .case-grid > article:nth-child(2)::before {
-      content: "02   /   INSTITUCIONES";
-      color: var(--bosque);
-      background:
-        radial-gradient(circle at 72% 28%, var(--terracota) 0 12px, transparent 13px),
-        radial-gradient(circle at 86% 56%, var(--turquesa) 0 7px, transparent 8px),
-        linear-gradient(140deg,var(--menta),var(--salvia));
-    }
-    #casos-exito .case-grid > article:nth-child(3)::before {
-      content: "03   /   INNOVACIÓN SOCIAL";
-      background:
-        radial-gradient(circle at 78% 35%, var(--mostaza) 0 15px, transparent 16px),
-        radial-gradient(circle at 62% 64%, var(--salvia) 0 8px, transparent 9px),
-        linear-gradient(135deg,var(--terracota),#8E2637);
-    }
-    #casos-exito .case-grid > article:nth-child(4)::before {
-      content: "04   /   CIENCIA + TECNOLOGÍA";
-      color: var(--bosque);
-      background:
-        radial-gradient(circle at 78% 35%, var(--marfil) 0 18px, transparent 19px),
-        radial-gradient(circle at 60% 66%, var(--turquesa) 0 9px, transparent 10px),
-        linear-gradient(135deg,var(--lavanda),var(--menta));
-    }
-    #casos-exito .case-grid > article:nth-child(5)::before {
-      content: "05   /   SEGUIMIENTO";
-      color: var(--bosque);
-      background:
-        radial-gradient(circle at 80% 34%, var(--terracota) 0 9px, transparent 10px),
-        radial-gradient(circle at 65% 64%, var(--lavanda) 0 16px, transparent 17px),
-        linear-gradient(135deg,var(--arena),#E8D6B1);
-    }
+    #casos-exito .case-grid > article:nth-child(2) { border-bottom-color: var(--turquesa) !important; }
+    #casos-exito .case-grid > article:nth-child(3) { border-bottom-color: var(--mostaza) !important; }
+    #casos-exito .case-grid > article:nth-child(4) { border-bottom-color: var(--lavanda) !important; }
+    #casos-exito .case-grid > article:nth-child(5) { border-bottom-color: var(--terracota) !important; }
     #casos-exito .case-grid > article > div:first-child { margin-bottom: 16px !important; }
-    #casos-exito .case-grid > article > p { font-size: 14px !important; }
+    #casos-exito .case-grid > article > p { font-size: 14px !important; color: var(--marfil) !important; }
     #casos-exito .case-grid > article > div:last-child { padding-top: 20px !important; }
+    #casos-exito .case-grid > article:nth-child(1) > div:first-child > span:last-child { color: var(--salvia) !important; }
+    #casos-exito .case-grid > article:nth-child(2) > div:first-child > span:last-child { color: #79C9C8 !important; }
+    #casos-exito .case-grid > article:nth-child(3) > div:first-child > span:last-child { color: #F0C65E !important; }
+    #casos-exito .case-grid > article:nth-child(4) > div:first-child > span:last-child { color: #C8B7E8 !important; }
+    #casos-exito .case-grid > article:nth-child(5) > div:first-child > span:last-child { color: #E4A29C !important; }
+    #casos-exito .case-grid > article > div:last-child { color: var(--marfil) !important; }
 
     /* Mantener herramientas y contacto dentro del mismo sistema cromático */
     #herramientas { background: var(--bosque) !important; }
